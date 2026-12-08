@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PI BORTDAY ♡</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #FFF9E9;
+    color: #806A3D;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #FFFDF6;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h2 {
+    color: #C49A32;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #967B43;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #D5A92F;
+}
+
+/* CSS ONLY PAGE NAVIGATION */
+
+.page {
+    display: none !important;
+}
+
+#home {
+    display: flex !important;
+}
+
+.page:target {
+    display: block !important;
+}
+
+#home:target {
+    display: flex !important;
+}
+
+.music-section:target {
+    display: block !important;
+}
+
+body:has(.page:target) #home:not(:target) {
+    display: none !important;
+}
+
+/* PAGE ANIMATION */
+
+.page:target {
+    animation: pageFade 0.6s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HOME */
+
+.home {
+    min-height: 90vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.home h1 {
+    font-size: clamp(45px, 8vw, 75px);
+    color: #C49A32;
+    margin: 20px 0;
+}
+
+.subtitle {
+    color: #B3934D;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.description {
+    max-width: 450px;
+    line-height: 1.8;
+    margin: 20px auto 30px;
+    color: #89764D;
+}
+
+.button {
+    display: inline-block;
+    background: #F5D477;
+    color: #80652D;
+    padding: 14px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #EBC45C;
+    transform: translateY(-4px);
+}
+
+.tiny-text {
+    margin-top: 50px;
+    font-size: 12px;
+    color: #B99E67;
+}
+
+/* PIXEL ART KALACHUCHI BOUQUET */
+
+.bouquet-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px auto 20px;
+}
+
+.bouquet {
+    position: relative;
+    width: 260px;
+    height: 230px;
+    margin: 0 auto;
+}
+
+/* FLOWERS */
+
+.pixel-flower {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #FFFDF4;
+    z-index: 3;
+    opacity: 0;
+    animation: flowerBloom 0.5s ease forwards;
+}
+
+.pixel-flower::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #FFFDF4;
+    box-shadow:
+        0 -18px #FFFDF4,
+        0 18px #FFFDF4,
+        -18px 0 #FFFDF4,
+        18px 0 #FFFDF4;
+}
+
+.pixel-flower::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #F4C542;
+    top: 3px;
+    left: 3px;
+}
+
+/* FLOWER POSITIONS */
+
+.flower-one {
+    top: 25px;
+    left: 115px;
+    animation-delay: 1.7s;
+}
+
+.flower-two {
+    top: 55px;
+    left: 55px;
+    animation-delay: 2s;
+}
+
+.flower-three {
+    top: 55px;
+    left: 175px;
+    animation-delay: 2.2s;
+}
+
+.flower-four {
+    top: 95px;
+    left: 85px;
+    animation-delay: 2.4s;
+}
+
+.flower-five {
+    top: 95px;
+    left: 145px;
+    animation-delay: 2.6s;
+}
+
+@keyframes flowerBloom {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* STEMS */
+
+.stem {
+    position: absolute;
+    bottom: 20px;
+    left: 127px;
+    width: 6px;
+    height: 140px;
+    background: #718B50;
+    transform-origin: bottom center;
+    transform: rotate(var(--angle)) scaleY(0);
+    z-index: 1;
+    animation: stemGrow 1.5s ease forwards;
+}
+
+.stem-one {
+    --angle: 0deg;
+    animation-delay: 0.2s;
+}
+
+.stem-two {
+    --angle: -24deg;
+    animation-delay: 0.4s;
+}
+
+.stem-three {
+    --angle: 24deg;
+    animation-delay: 0.6s;
+}
+
+.stem-four {
+    --angle: -14deg;
+    animation-delay: 0.8s;
+}
+
+.stem-five {
+    --angle: 14deg;
+    animation-delay: 1s;
+}
+
+@keyframes stemGrow {
+    to {
+        transform: rotate(var(--angle)) scaleY(1);
+    }
+}
+
+/* LEAVES */
+
+.leaf {
+    position: absolute;
+    width: 18px;
+    height: 10px;
+    background: #8BA66A;
+    z-index: 2;
+    opacity: 0;
+    animation: leafAppear 0.5s ease forwards;
+}
+
+.leaf-one {
+    bottom: 75px;
+    left: 75px;
+    transform: rotate(25deg);
+    animation-delay: 1.3s;
+}
+
+.leaf-two {
+    bottom: 90px;
+    left: 165px;
+    transform: rotate(-25deg);
+    animation-delay: 1.5s;
+}
+
+.leaf-three {
+    bottom: 45px;
+    left: 100px;
+    transform: rotate(20deg);
+    animation-delay: 1.7s;
+}
+
+.leaf-four {
+    bottom: 50px;
+    left: 145px;
+    transform: rotate(-20deg);
+    animation-delay: 1.9s;
+}
+
+@keyframes leafAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* BOUQUET RIBBON */
+
+.pixel-ribbon {
+    position: absolute;
+    bottom: 32px;
+    left: 111px;
+    width: 38px;
+    height: 18px;
+    background: #DDAF57;
+    z-index: 4;
+    opacity: 0;
+    animation: leafAppear 0.5s ease forwards;
+    animation-delay: 2.8s;
+}
+
+.pixel-ribbon::before,
+.pixel-ribbon::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 12px;
+    height: 20px;
+    background: #DDAF57;
+}
+
+.pixel-ribbon::before {
+    left: 2px;
+    transform: rotate(20deg);
+}
+
+.pixel-ribbon::after {
+    right: 2px;
+    transform: rotate(-20deg);
+}
+
+/* OPEN BUTTON */
+
+.flower-open {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 14px 25px;
+    background: #F5D477;
+    color: #80652D;
+    border-radius: 30px;
+    text-decoration: none;
+    opacity: 0;
+    animation: buttonAppear 0.8s ease forwards;
+    animation-delay: 3.5s;
+    transition: 0.3s;
+}
+
+.flower-open:hover {
+    background: #EBC45C;
+    transform: translateY(-4px);
+}
+
+@keyframes buttonAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 90px 8%;
+    text-align: center;
+}
+
+.section h2,
+.music-section h2 {
+    color: #B38A2E;
+    font-size: 34px;
+    margin: 20px 0 30px;
+}
+
+/* LETTER */
+
+.letter {
+    background: #FFFFFF;
+    max-width: 650px;
+    margin: auto;
+    padding: 40px;
+    border: 2px solid #F5E3A9;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px #DCCB9A30;
+    text-align: justify;
+    line-height: 2;
+}
+
+.bow {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.letter h3 {
+    color: #B38A2E;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    margin-bottom: 15px;
+}
+
+/* MEMORIES */
+
+.memory-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.memory-card {
+    width: 240px;
+    background: white;
+    padding: 15px;
+    border: 1px solid #F1DEA1;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.memory-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.memory-card h3 {
+    margin: 15px 0 8px;
+    color: #B38A2E;
+}
+
+/* THINGS I NEVER TOLD YOU */
+
+.things-container {
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.things-card {
+    background: #FFFDF6;
+    border: 1px solid #F1DEA1;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 10px;
+    line-height: 1.8;
+    text-align: justify;
+    transition: 0.3s;
+}
+
+.things-card:hover {
+    background: #FFF2C9;
+    transform: translateY(-4px);
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #FFFDF6;
+    color: #B3934D;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .memory-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .song-card {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+.page-button {
+    text-align: center;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.page-button a {
+    display: inline-block;
+    background: #F5D477;
+    color: #806A3D;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    transition: 0.3s;
+}
+
+.page-button a:hover {
+    background: #EBC45C;
+}
+  
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header>
+    <h2>WAYTT ♡</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#letter">Letter</a>
+        <a href="#memories">Memories</a>
+        <a href="#things">Secret</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="home page">
+
+    <div class="home-content">
+
+        <p class="subtitle">♡ 12 | 11 | 26 ♡</p>
+
+        <h1>Happy Birthday!!</h1>
+
+        <!-- PIXEL ART BOUQUET -->
+
+        <div class="bouquet-area">
+
+            <div class="bouquet">
+
+                <!-- FLOWERS -->
+                <div class="pixel-flower flower-one"></div>
+                <div class="pixel-flower flower-two"></div>
+                <div class="pixel-flower flower-three"></div>
+                <div class="pixel-flower flower-four"></div>
+                <div class="pixel-flower flower-five"></div>
+
+                <!-- STEMS -->
+                <div class="stem stem-one"></div>
+                <div class="stem stem-two"></div>
+                <div class="stem stem-three"></div>
+                <div class="stem stem-four"></div>
+                <div class="stem stem-five"></div>
+
+                <!-- LEAVES -->
+                <div class="leaf leaf-one"></div>
+                <div class="leaf leaf-two"></div>
+                <div class="leaf leaf-three"></div>
+                <div class="leaf leaf-four"></div>
+
+                <!-- RIBBON -->
+                <div class="pixel-ribbon"></div>
+
+            </div>
+
+            <a href="#letter" class="flower-open">
+                Opennnnn ♡
+            </a>
+
+        </div>
+
+        <p class="tiny-text">
+            made with love at sama ng loob nyay
+        </p>
+
+      
+    </div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter" class="section page">
+
+
+    <h2>A Letter For You!</h2>
+
+    <div class="letter">
+
+        <div class="bow">(づ๑•ᴗ•๑)づ♡</div>
+
+        <h3>Dear Dwight,</h3>
+
+        <p>
+            HAPPYYY BIRTHDAYYY!! ♡ I hope you have the happiest day today because you deserve all the good things in life. I hope this year brings you more happiness, blessings, and beautiful memories waw pis. I wish you the best, and I hope you enjoy your special day to the fullest!!♡♡
+        </p>
+
+        <p>
+            I hope you get more reasons to smile and more days where you feel happy and loved. I know life isn't always easy, and there will be days when things don't go as planned, but I hope you never give up on the things you want to achieve. Don't be too hard on yourself, okay? You don't have to rush everything. Just enjoy life and take things one step at a time. I also hope you meet more good people and experience things that will make you happy.
+        </p>
+
+        <p>
+            anddd lastt nabanggit ko diba na i made handmade gifts for you, and yess meron nga pero di ko sya mapadala becuz I don't have enough money na huhuhuehuwhw🥺😢 I feel so broke emeged, PERO I PROMISE IF I HAVE MONEY NA ILL GIVE IT TO YOUU AGAD NYAY😁✌🏻
+        </p>
+
+        <p>
+            Thank you for being you.
+            I'm happy that it's you.
+            HAPPY BIRTHDAYYYY!!! I LOVE YOU MY BABYY!!♡♡♡
+        </p>
+      
+        <h3>Fhiaaa ♡</h3>
+
+    </div>
+
+    <div class="page-button">
+    <a href="#memories">Nexttt ♡</a>
+    </div>
+</section>
+
+<!-- MEMORIES -->
+
+<section id="memories" class="section page">
+
+    <p class="subtitle">♡ memories with tomboy NYAAHAHA ♡</p>
+
+    <h2>MEMORIESSS</h2>
+
+    <div class="memory-container">
+
+        <div class="memory-card">
+            <img src="05-15-25.jpg" alt="Memory one">
+            <h3>05 | 15 | 25 ♡</h3>
+            <p>tomboy na nanghihingi ng ig</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="06-10-25.jpg" alt="Memory two">
+            <h3>06 | 10 | 25 ♡</h3>
+            <p>first gameee (ata?)</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="06-12-25.jpg" alt="Memory three">
+            <h3>06 | 12 | 25 ♡</h3>
+            <p>hindi namn kita kilala nyan teh</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="06-15-25.jpg" alt="Memory four">
+            <h3>06 | 15 | 25 ♡</h3>
+            <p>first picpic mo sakin &gt;&lt;</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="06-16-25.jpg" alt="Memory five">
+            <h3>06 | 16 | 25 ♡</h3>
+            <p>ewan, ni ss ko lang</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="07-13-25.jpg" alt="Memory six">
+            <h3>07 | 13 | 25 ♡</h3>
+            <p>hindi ko inexpect na gagawin mo talaga yan HAHAHAHAHA</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="07-22-25 .jpg" alt="Memory seven">
+            <h3>07 | 22 | 25 ♡</h3>
+            <p>bhielat</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="07-28-25 .jpg" alt="Memory eight">
+            <h3>07 | 28 | 25 ♡</h3>
+            <p>first game natin sa codmmm</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="08-31-25.jpg" alt="Memory nine">
+            <h3>08 | 31 | 25 ♡</h3>
+            <p>oki bday ku</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="09-02-25.webp" alt="Memory ten">
+            <h3>09 | 02 | 25 ♡</h3>
+            <p>HAHAHAHAHA CUTEE</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="09-12-25.jpg" alt="Memory eleven">
+            <h3>09 | 12 | 25 ♡</h3>
+            <p>first story sa ig nyay</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="10-16-25.jpg" alt="Memory twelve">
+            <h3>10 | 16 | 25 ♡</h3>
+            <p>favv cutee</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="11-18-25.jpg" alt="Memory thirteen">
+            <h3>11 | 18 | 25 ♡</h3>
+            <p>cnu yang nursing mo ha</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="11-23-25.jpg" alt="Memory fourteen">
+            <h3>11 | 23 | 25 ♡</h3>
+            <p>paniss may ganyan ka? wala tapon mo na ip mo</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="12-09-25.jpg" alt="Memory fifteen">
+            <h3>12 | 09 | 25 ♡</h3>
+            <p>ayun ashem</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="12-11-26.png" alt="Memory sixteen">
+            <h3>12 | 11 | 25 ♡</h3>
+            <p>bday moo tombits</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="01-06-26.jpg" alt="Memory seventeen">
+            <h3>01 | 06 | 26 ♡</h3>
+            <p>first call na pinagmumura lang kita HAHAHAHAHAGAHA</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="01-25-26.jpg" alt="Memory eighteen">
+            <h3>01 | 25 | 26 ♡</h3>
+            <p>codm ulitt</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="01-26-26.jpg" alt="Memory nineteen">
+            <h3>01 | 26 | 26 ♡</h3>
+            <p>tusukin ko pwet mo e</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="04-03-26.jpg" alt="Memory twenty">
+            <h3>04 | 03 | 26 ♡</h3>
+            <p>nanay ba kita?</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="04-07-26.jpg" alt="Memory twenty-one">
+            <h3>04 | 07 | 26 ♡</h3>
+            <p>wala pa rin ako napapanood dyan gang ngayon</p>
+        </div>
+
+        <div class="memory-card">
+            <img src="04-18-26.jpg" alt="Memory twenty-two">
+            <h3>04 | 18 | 26 ♡</h3>
+            <p>roblaksss</p>
+        </div>
+
+    </div>
+    <div class="page-button">
+    <a href="#things">Nexttt ♡</a>
+    </div>
+</section>
+
+<!-- THINGS I NEVER TOLD YOU -->
+
+<section id="things" class="section page">
+
+    <p class="subtitle">♡♡</p>
+
+    <h2>unsaid tots👀</h2>
+
+    <div class="things-container">
+
+        <div class="things-card">
+          
+          <div class="bow">(∩˃o˂∩)♡</div>
+             <p>
+                 nyahqyayayayayqy I always remember how we first met online. It's kinda weird, pero that's actually one of my favorite memory. As far as I remember, nung time na yon, ayaw akong kalaruin ni Lai kaya naisipan kong maghanap sa world chat then ikaw yung girl na nakita ko ron HAHAHAHAHAHAHAHA OKAY CORE MEMORY YAN 🤣 I'M REALLY REALLY GLAD TO HAVE YOUU 22o yan maniwala ka gagu ehe. I'm just so thankful that you're still there with me, even tho I can be avoidant sometimes and end up hurting you in that way. 😢😢 But I'm trying to change naa because I know there's always a way to become better, WAW TAENA STREYT ENGLISH😎
+             </p>
+             <br>
+             <p>
+                 aanndd idk how to tell you kasi akoy mahiyain na ewan tas madali pang maweirduhan🥹, but I really really really love you so much😔🥹,,,.. you mean a lot to me, I've never felt this way before nyay shetxshetnaketahakuh
+             </p>
+             <br>
+             <p>
+                 Sometimes kasi hindi ko alam how to express na how much you mean to me, and I hope you don't take my silence or awkwardness the wrong way. may mga bagay lang talaga na hirap akong sabihin🥹, even when I really want to tell you naano lang ako sa magiging reaction mo kasi hindi namn talaga ako ganito dati,, anu b miron sau ha ginayuma m ba aku.?😠. anw I hope you know that I appreciate even the little things you do, ket minsan simpleng chikahan lang or random updates mo I love hearing about your day, your rants, your random tots, and even sa mga corny jokes mo HAHAHAHAHA di mo lang nakikita pero tawang tawa ako sayo HAHAHAHAHAHAHAHA ang cute mo kasi kingina ka
+             </p>
+             <br>
+             <p>
+                 And I want you to be comfortable with me ah, to be yourself, and to tell me kung ano ano man ang nasa izip mu. I may not always know the right words to say, but I'm always trying to understand you better. I don't want you to feel like your efforts go unnoticed because I really do see them, and I'm thankful sa lahat ng nagagawa mo lalo na pag super sad aku,,🥹🥹
+             </p>
+             <br>
+             <p>
+                 I know I still have a lot to work on, but I genuinely want to become better, not just for myself but also in the way I treat the people who matters to me and you're one of those people. Thank you for being part of my life, for making my ordinary days a little more special, and for giving me memories that I'll probaably keep remembering for long timeeeeeee 
+             </p>
+             <br>
+             <p>
+                 waw dami chikaa pero ayun love love kita super sana di ka mawala😰 andddd I'll promise to u na tanginerls I'm willing to wait talaga layk lehjet don't mind my kaartehan nalang anu AHAHAHAHAHAHAHASHHSHSH hindi namn ako nagmamadali bata pa aku maawa ka sa tertin yrs old na tulad ku,,🥺🥺 EME AHHAHAHSHSHAHAHA PI BORTDAAAYYYYYYYYYY tanggapin mo tong unsaid tots k dahil matagal na yan sa notes k🤣,, mahaba pa yan actually tskaa ko na ilabas ung ibaaa eheheh😉😙 MWA MWA
+             </p>
+        </div>
+
+    </div>
+    <div class="page-button">
+    <a href="#home">Back to Home ♡</a>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Made by Sofhiaaa >-<</p>
+</footer>
+
+</body>
+</html>
