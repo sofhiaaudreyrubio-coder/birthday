@@ -569,6 +569,171 @@ footer {
 .page-button a:hover {
     background: #EBC45C;
 }
+
+
+/* DWIGHT'S CLAW MACHINE */
+
+.claw-container {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #FFFDF6;
+    border: 2px solid #F1DEA1;
+    border-radius: 20px;
+}
+
+.claw-machine {
+    position: relative;
+    max-width: 330px;
+    height: 350px;
+    margin: auto;
+    background: #F5D477;
+    border: 8px solid #D8AD50;
+    border-radius: 25px 25px 12px 12px;
+    overflow: hidden;
+}
+
+.machine-top {
+    background: #FFF1C7;
+    padding: 12px;
+    color: #967B43;
+    font-size: 17px;
+    font-weight: bold;
+    border-bottom: 5px solid #D8AD50;
+}
+
+.machine-glass {
+    position: relative;
+    height: 245px;
+    margin: 12px;
+    background: #FFF9E9;
+    border: 3px solid #E4C77C;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.claw-arm {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 80px;
+    background: #B38A2E;
+    transform: translateX(-50%);
+    transition: height 0.5s ease;
+    z-index: 2;
+}
+
+.claw-arm::after {
+    content: "♡";
+    position: absolute;
+    bottom: -18px;
+    left: -11px;
+    font-size: 25px;
+    color: #B38A2E;
+}
+
+.claw-arm.grabbing {
+    height: 155px;
+}
+
+.prize-pile {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    font-size: 38px;
+}
+
+.prize-pile span:nth-child(2) {
+    transform: translateY(-15px);
+}
+
+.prize-pile span:nth-child(4) {
+    transform: translateY(-10px);
+}
+
+.machine-bottom {
+    background: #D8AD50;
+    color: white;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.claw-instructions {
+    line-height: 1.8;
+    margin: 20px auto;
+}
+
+.claw-button {
+    border: none;
+    background: #F5D477;
+    color: #80652D;
+    padding: 13px 25px;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.claw-button:hover {
+    background: #EBC45C;
+    transform: translateY(-3px);
+}
+
+#prize-result {
+    margin: 25px auto 10px;
+    padding: 20px;
+    background: #FFF9E9;
+    border: 1px dashed #D8AD50;
+    border-radius: 15px;
+    line-height: 1.8;
+    animation: pageFade 0.5s ease;
+}
+
+#prize-result h3 {
+    color: #B38A2E;
+    margin-bottom: 10px;
+}
+
+#play-again {
+    margin-top: 12px;
+}
+
+
+/* MOVING PRIZES */
+
+.prize-track {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    display: flex;
+    width: max-content;
+    transition: transform 4.8s cubic-bezier(.12,.65,.15,1);
+}
+
+.prize-track span {
+    width: 56px;
+    height: 65px;
+    flex: 0 0 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 34px;
+}
+
+.claw-arm {
+    z-index: 5;
+}
+
+.claw-arm.grabbing {
+    height: 155px;
+}
+
   
 </style>
 </head>
@@ -586,6 +751,7 @@ footer {
         <a href="#letter">Letter</a>
         <a href="#memories">Memories</a>
         <a href="#things">Secret</a>
+        <a href="#claw">Play</a>
     </nav>
 </header>
 
@@ -873,8 +1039,76 @@ footer {
 
     </div>
     <div class="page-button">
-    <a href="#home">Back to Home ♡</a>
+    <a href="#claw">Nexttt ♡</a>
     </div>
+</section>
+
+
+<!-- DWIGHT'S CLAW MACHINE -->
+
+<section id="claw" class="section page">
+
+    <p class="subtitle">♡♡</p>
+
+    <h2>PLAYYY</h2>
+
+    <div class="claw-container">
+
+        <p class="claw-instructions">
+            laroshii eme eme
+        </p>
+
+        <div class="claw-machine">
+
+            <div class="machine-top">
+                ⸜( ˶>ᴗ<˶)⸝♡
+            </div>
+
+            
+<div class="machine-glass">
+
+    <div class="claw-arm" id="claw-arm"></div>
+    <div class="prize-track" id="prize-track"></div>
+    <div class="prize-wheel" id="prize-wheel">
+        <div class="prize-track" id="prize-track">
+          
+        </div>
+    </div>
+
+</div>
+
+
+            </div>
+
+            <div class="machine-bottom">
+                PI BORTDAYY
+            </div>
+
+        </div>
+
+        <br>
+
+        <button class="claw-button" id="grab-button"
+            onclick="grabPrize()">
+            SPINNN
+        </button>
+
+        <div id="prize-result" hidden>
+            <h3 id="prize-title"></h3>
+            <p id="prize-message"></p>
+        </div>
+
+        <button class="claw-button" id="play-again"
+            onclick="playAgain()" hidden>
+            SPIN AGAINN
+        </button>
+
+    </div>
+
+    <div class="page-button">
+        <a href="#home">Back to Home ♡</a>
+    </div>
+
 </section>
 
 
@@ -884,5 +1118,140 @@ footer {
     <p>Made by Sofhiaaa >-<</p>
 </footer>
 
+
+<script>
+
+
+const prizes = [
+    {
+        emoji: "🥺",
+        title: "nyay",
+        message: "super ganda mo baby"
+    },
+    {
+        emoji: "💛",
+        title: "awh",
+        message: "I wish you da besstt"
+    },
+    {
+        emoji: "😎",
+        title: "HAHAHAHAHAH",
+        message: "dutch my tomboyy"
+    },
+    {
+        emoji: "😝",
+        title: "baliw",
+        message: "ikaw pa rin ang baby ko ang baby ko"
+    },
+    {
+        emoji: "💗",
+        title: "ehe",
+        message: "I love you baby"
+    }
+];
+
+const track = document.getElementById("prize-track");
+
+function createPrizes() {
+    track.innerHTML = "";
+
+    for (let i = 0; i < 12; i++) {
+        prizes.forEach(function(prize) {
+            const item = document.createElement("span");
+            item.textContent = prize.emoji;
+            track.appendChild(item);
+        });
+    }
+}
+
+createPrizes();
+
+function grabPrize() {
+    const button = document.getElementById("grab-button");
+    const claw = document.getElementById("claw-arm");
+    const result = document.getElementById("prize-result");
+    const again = document.getElementById("play-again");
+    const glass = document.querySelector(".machine-glass");
+
+    button.disabled = true;
+    button.textContent = "SPINNING... ♡";
+
+    result.hidden = true;
+    again.hidden = true;
+
+    claw.classList.remove("grabbing");
+
+    const itemWidth =
+        track.querySelector("span").getBoundingClientRect().width;
+
+    const center = glass.clientWidth / 2;
+    const startIndex = 2;
+
+    // Reset the prizes to their starting position
+    track.style.transition = "none";
+
+    track.style.transform =
+        `translateX(${center - itemWidth / 2 - startIndex * itemWidth}px)`;
+
+    track.offsetHeight;
+
+    // Randomly choose the prize
+    const chosenIndex = Math.floor(Math.random() * prizes.length);
+
+    // Calculate the exact position under the claw
+    const rotations = 5 * prizes.length;
+
+    const targetIndex =
+        (chosenIndex - (startIndex + rotations) % prizes.length
+        + prizes.length) % prizes.length;
+
+    const stopIndex = startIndex + rotations + targetIndex;
+
+    track.style.transition =
+        "transform 4.8s cubic-bezier(.12,.65,.15,1)";
+
+    track.style.transform =
+        `translateX(${center - itemWidth / 2 - stopIndex * itemWidth}px)`;
+
+    setTimeout(function() {
+
+        // Get the actual prize under the claw
+        const selectedIndex = stopIndex % prizes.length;
+        const selectedPrize = prizes[selectedIndex];
+
+        claw.classList.add("grabbing");
+
+        setTimeout(function() {
+            document.getElementById("prize-title").textContent =
+                selectedPrize.title;
+
+            document.getElementById("prize-message").textContent =
+                selectedPrize.message;
+
+            result.hidden = false;
+            again.hidden = false;
+
+            claw.classList.remove("grabbing");
+            button.hidden = true;
+
+        }, 700);
+
+    }, 4900);
+}
+
+function playAgain() {
+    document.getElementById("prize-result").hidden = true;
+    document.getElementById("play-again").hidden = true;
+
+    const button = document.getElementById("grab-button");
+
+    button.hidden = false;
+    button.disabled = false;
+    button.textContent = "SPINNN";
+}
+
+
+</script>
+  
 </body>
 </html>
