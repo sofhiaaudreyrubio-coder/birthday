@@ -744,7 +744,59 @@ footer {
     letter-spacing: normal !important;
 }
 
-  
+
+/* FIX DESKTOP SITE ON PHONES */
+
+@media screen and (max-device-width: 650px) {
+
+    header {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    .section {
+        padding: 55px 18px;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+
+    .letter {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px;
+        font-size: 18px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    .things-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .things-card {
+        width: 100%;
+        padding: 22px;
+        font-size: 18px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    #letter p,
+    #things p {
+        text-align: left !important;
+        word-spacing: normal !important;
+    }
+}
+
+    
 </style>
 </head>
 
